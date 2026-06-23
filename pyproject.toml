@@ -1,0 +1,66 @@
+[project]
+name = "agent-orchestrator"
+version = "0.1.0"
+description = "A production multi-agent orchestration engine for Claude: cron routines, concurrency and turn caps, budget guardrails, retries with backoff, and human-in-the-loop approvals."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dan Tomescu" }]
+requires-python = ">=3.11"
+keywords = [
+    "ai-agents",
+    "agents",
+    "orchestration",
+    "claude",
+    "anthropic",
+    "llm",
+    "scheduler",
+    "cron",
+    "guardrails",
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+# The real Claude runtime adapter. The core engine + offline runtime need none of this.
+claude = ["anthropic>=0.40.0"]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+agent-orchestrator-demo = "agent_orchestrator.demo:main"
+
+[project.urls]
+Homepage = "https://github.com/tommypj/agent-orchestrator"
+Repository = "https://github.com/tommypj/agent-orchestrator"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_orchestrator"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B017", "E501", "E702"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.pytest_asyncio]
+asyncio_default_fixture_loop_scope = "function"
